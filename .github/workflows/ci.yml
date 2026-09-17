@@ -73,14 +73,18 @@ jobs:
             os: windows-latest
             tfm: net10.0-windows10.0.26100
             workloads: ''
+            # Without an explicit platform the SDK looks for a nonexistent win-AnyCPU.pubxml (NETSDK1198).
+            extra-args: -p:Platform=x64
 
           # A simulator build needs no code signing identity on the runner.
+          # Release builds for iossimulator-arm64 are AOT compiled (about 30 minutes);
+          # the x64 simulator runs on the JIT, so the build skips AOT and trimming.
           - name: iOS
             os: macos-26
             tfm: net10.0-ios
             workloads: ios
             xcode: '26.6'
-            extra-args: -p:RuntimeIdentifier=iossimulator-arm64
+            extra-args: -p:RuntimeIdentifier=iossimulator-x64
 
     steps:
       - name: Checkout

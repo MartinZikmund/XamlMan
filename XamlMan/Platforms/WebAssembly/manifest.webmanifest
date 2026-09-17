@@ -1,10 +1,10 @@
 {
-  "background_color": "#ffffff",
-  "description": "XamlMan",
+  "background_color": "#000000",
+  "description": "A Pac-Man clone rendered entirely in XAML",
   "display": "standalone",
-  "name": "XamlMan",
-  "short_name": "XamlMan",
-  "start_url": "/index.html",
-  "theme_color": "#ffffff",
-  "scope": "/"
+  "name": "XAML-MAN",
+  "short_name": "XAML-MAN",
+  "start_url": "./",
+  "theme_color": "#000000",
+  "scope": "./"
 }

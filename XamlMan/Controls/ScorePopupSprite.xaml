@@ -1,0 +1,19 @@
+﻿<UserControl x:Class="XamlMan.Controls.ScorePopupSprite"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="16"
+             Height="16">
+
+    <!-- Points replace a 16x16 sprite; the digits are stretched vertically like the arcade's narrow score digits. -->
+    <Grid Width="16" Height="16">
+        <TextBlock x:Name="PointsText"
+                   Style="{StaticResource ScorePopupTextStyle}"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   RenderTransformOrigin="0.5,0.5">
+            <TextBlock.RenderTransform>
+                <ScaleTransform ScaleY="1.75" />
+            </TextBlock.RenderTransform>
+        </TextBlock>
+    </Grid>
+</UserControl>

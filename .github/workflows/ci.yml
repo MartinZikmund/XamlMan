@@ -1,0 +1,126 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_VERSION: 10.0.x
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+
+jobs:
+  tests:
+    name: Engine tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v6
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-tests-${{ hashFiles('global.json', 'Directory.Build.props', 'Directory.Packages.props', 'XamlMan.Core/*.csproj', 'XamlMan.Core.Tests/*.csproj') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-tests-
+
+      - name: Test XamlMan.Core
+        run: dotnet test XamlMan.Core.Tests/XamlMan.Core.Tests.csproj --configuration Release
+
+  build:
+    name: Build (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Desktop
+            os: ubuntu-latest
+            tfm: net10.0-desktop
+            workloads: ''
+
+          - name: WebAssembly
+            os: ubuntu-latest
+            tfm: net10.0-browserwasm
+            workloads: wasm-tools
+
+          - name: Android
+            os: ubuntu-latest
+            tfm: net10.0-android
+            workloads: android
+            extra-args: -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME"
+
+          - name: Windows App SDK
+            os: windows-latest
+            tfm: net10.0-windows10.0.26100
+            workloads: ''
+
+          # A simulator build needs no code signing identity on the runner.
+          - name: iOS
+            os: macos-26
+            tfm: net10.0-ios
+            workloads: ios
+            xcode: '26.6'
+            extra-args: -p:RuntimeIdentifier=iossimulator-arm64
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # The .NET 10 iOS workload validates the Xcode version; bump this together with the workload.
+      - name: Select Xcode ${{ matrix.xcode }}
+        if: matrix.xcode != ''
+        run: |
+          sudo xcode-select --switch "/Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer"
+          xcodebuild -version
+
+      - name: Setup Java 17
+        if: matrix.tfm == 'net10.0-android'
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+          workloads: ${{ matrix.workloads }}
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v6
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ matrix.tfm }}-${{ hashFiles('global.json', 'Directory.Build.props', 'Directory.Packages.props', '**/*.csproj') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-${{ matrix.tfm }}-
+
+      # OverrideTargetFramework limits the Uno single project to one target framework,
+      # so restore does not require the workloads of the other platforms.
+      - name: Build ${{ matrix.tfm }}
+        shell: bash
+        run: >-
+          dotnet build XamlMan/XamlMan.csproj
+          -f ${{ matrix.tfm }}
+          -c Release
+          -p:OverrideTargetFramework=${{ matrix.tfm }}
+          ${{ matrix.extra-args }}

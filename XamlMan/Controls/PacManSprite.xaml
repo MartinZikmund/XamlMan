@@ -1,0 +1,14 @@
+﻿<UserControl x:Class="XamlMan.Controls.PacManSprite"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="16"
+             Height="16">
+
+    <Canvas Width="16" Height="16">
+        <Path x:Name="BodyPath" Fill="{StaticResource PacManBrush}" />
+        <Path x:Name="PopPath"
+              Stroke="{StaticResource PacManBrush}"
+              StrokeThickness="1"
+              Visibility="Collapsed" />
+    </Canvas>
+</UserControl>

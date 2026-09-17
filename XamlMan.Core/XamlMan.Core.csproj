@@ -7,4 +7,8 @@
     <IsTrimmable>true</IsTrimmable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="XamlMan.Core.Tests" />
+  </ItemGroup>
+
 </Project>

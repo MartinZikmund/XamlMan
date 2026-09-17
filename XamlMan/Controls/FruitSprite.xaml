@@ -1,0 +1,143 @@
+﻿<UserControl x:Class="XamlMan.Controls.FruitSprite"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="16"
+             Height="16">
+
+    <!-- The art is drawn on the full 16x16 cell; scaling to ~12 units (as in the arcade) keeps it clear of the corridor walls. -->
+    <Grid x:Name="LayoutRoot" Width="16" Height="16" RenderTransformOrigin="0.5,0.5">
+        <Grid.RenderTransform>
+            <ScaleTransform ScaleX="0.75" ScaleY="0.75" />
+        </Grid.RenderTransform>
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="KindStates">
+                <VisualState x:Name="Cherry">
+                    <VisualState.Setters>
+                        <Setter Target="CherryArt.Visibility" Value="Visible" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Strawberry">
+                    <VisualState.Setters>
+                        <Setter Target="StrawberryArt.Visibility" Value="Visible" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Peach">
+                    <VisualState.Setters>
+                        <Setter Target="PeachArt.Visibility" Value="Visible" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Apple">
+                    <VisualState.Setters>
+                        <Setter Target="AppleArt.Visibility" Value="Visible" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Melon">
+                    <VisualState.Setters>
+                        <Setter Target="MelonArt.Visibility" Value="Visible" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Galaxian">
+                    <VisualState.Setters>
+                        <Setter Target="GalaxianArt.Visibility" Value="Visible" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Bell">
+                    <VisualState.Setters>
+                        <Setter Target="BellArt.Visibility" Value="Visible" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Key">
+                    <VisualState.Setters>
+                        <Setter Target="KeyArt.Visibility" Value="Visible" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <Canvas x:Name="CherryArt" Visibility="Collapsed">
+            <Path Stroke="{StaticResource FruitStemBrush}" StrokeThickness="1"
+                  Data="M 4.5,9.5 C 6,6 9.5,3 13.5,2 M 11,10.5 C 10.5,7.5 11.5,4.5 13.5,2" />
+            <Ellipse Canvas.Left="1" Canvas.Top="8.5" Width="6.5" Height="6.5" Fill="{StaticResource FruitRedBrush}" />
+            <Ellipse Canvas.Left="8" Canvas.Top="9.5" Width="6.5" Height="6.5" Fill="{StaticResource FruitRedBrush}" />
+            <Path Stroke="{StaticResource FruitHighlightBrush}" StrokeThickness="1"
+                  Data="M 2.6,12.2 C 2.6,13.2 3.2,13.8 4.2,13.9 M 9.6,13.2 C 9.6,14.2 10.2,14.8 11.2,14.9" />
+        </Canvas>
+
+        <Canvas x:Name="StrawberryArt" Visibility="Collapsed">
+            <Path Fill="{StaticResource FruitRedBrush}"
+                  Data="M 8,15.5 C 4.5,13.5 1.5,10 1.5,7.5 C 1.5,5 3.5,4 5.5,4.5 C 6.5,4.7 7.3,5 8,5 C 8.7,5 9.5,4.7 10.5,4.5 C 12.5,4 14.5,5 14.5,7.5 C 14.5,10 11.5,13.5 8,15.5 Z" />
+            <Rectangle Canvas.Left="4" Canvas.Top="7.5" Width="1" Height="1" Fill="{StaticResource FruitHighlightBrush}" />
+            <Rectangle Canvas.Left="7.5" Canvas.Top="7" Width="1" Height="1" Fill="{StaticResource FruitHighlightBrush}" />
+            <Rectangle Canvas.Left="11" Canvas.Top="7.5" Width="1" Height="1" Fill="{StaticResource FruitHighlightBrush}" />
+            <Rectangle Canvas.Left="5.5" Canvas.Top="10" Width="1" Height="1" Fill="{StaticResource FruitHighlightBrush}" />
+            <Rectangle Canvas.Left="9.5" Canvas.Top="10" Width="1" Height="1" Fill="{StaticResource FruitHighlightBrush}" />
+            <Rectangle Canvas.Left="7.5" Canvas.Top="12.5" Width="1" Height="1" Fill="{StaticResource FruitHighlightBrush}" />
+            <Path Fill="{StaticResource FruitLeafBrush}"
+                  Data="M 3.5,5 L 5.5,2.8 L 6.8,4 L 8,1.8 L 9.2,4 L 10.5,2.8 L 12.5,5 L 10.5,6 L 8,5.2 L 5.5,6 Z" />
+            <Rectangle Canvas.Left="7.5" Canvas.Top="0.5" Width="1" Height="2.5" Fill="{StaticResource FruitLeafBrush}" />
+        </Canvas>
+
+        <Canvas x:Name="PeachArt" Visibility="Collapsed">
+            <Path Fill="{StaticResource PeachBrush}"
+                  Data="M 8,15.5 C 3.5,15.5 1.5,12.5 1.5,9.5 C 1.5,6 4,4.5 6,4.5 C 7,4.5 7.6,5 8,5.5 C 8.4,5 9,4.5 10,4.5 C 12,4.5 14.5,6 14.5,9.5 C 14.5,12.5 12.5,15.5 8,15.5 Z" />
+            <Path Stroke="{StaticResource PeachShadeBrush}" StrokeThickness="1"
+                  Data="M 8,6 C 6.8,8.5 6.8,12 8.5,15" />
+            <Path Fill="{StaticResource FruitLeafBrush}"
+                  Data="M 8,5 C 7.5,3 5.5,1.5 3,2 C 4,4 6,5.2 8,5 Z M 8,5 C 9,3 11,2 13.5,2.5 C 12.5,4.5 10.5,5.5 8,5 Z" />
+            <Path Stroke="{StaticResource FruitHighlightBrush}" StrokeThickness="1" Opacity="0.8"
+                  Data="M 3.8,9 C 3.6,10.2 3.9,11.4 4.6,12.3" />
+        </Canvas>
+
+        <Canvas x:Name="AppleArt" Visibility="Collapsed">
+            <Path Fill="{StaticResource FruitRedBrush}"
+                  Data="M 8,5.5 C 9.5,4.2 14.5,3.8 14.5,9.5 C 14.5,13 12,15.8 10,15.3 C 9,15 7,15 6,15.3 C 4,15.8 1.5,13 1.5,9.5 C 1.5,3.8 6.5,4.2 8,5.5 Z" />
+            <Path Stroke="{StaticResource FruitStemBrush}" StrokeThickness="1"
+                  Data="M 8,5.5 C 8,3.8 8.4,2.4 9.5,1.3" />
+            <Path Fill="{StaticResource FruitLeafBrush}"
+                  Data="M 8.8,3.2 C 10,1.2 12.5,0.8 14,1.5 C 13,3.2 10.8,4 8.8,3.2 Z" />
+            <Path Stroke="{StaticResource FruitHighlightBrush}" StrokeThickness="1"
+                  Data="M 4.2,7.5 C 3.5,8.5 3.4,10 3.9,11.3" />
+        </Canvas>
+
+        <Canvas x:Name="MelonArt" Visibility="Collapsed">
+            <Ellipse Canvas.Left="1.5" Canvas.Top="3.5" Width="13" Height="12.5" Fill="{StaticResource MelonBrush}" />
+            <Path Stroke="{StaticResource MelonStripeBrush}" StrokeThickness="1"
+                  Data="M 8,4 C 5,6.5 5,12.5 8,16 M 8,4 C 11,6.5 11,12.5 8,16 M 5,4.5 C 2.2,7 2.2,12.5 5,15.3 M 11,4.5 C 13.8,7 13.8,12.5 11,15.3" />
+            <Rectangle Canvas.Left="3.5" Canvas.Top="8" Width="1" Height="1" Fill="{StaticResource FruitHighlightBrush}" />
+            <Rectangle Canvas.Left="6.5" Canvas.Top="6.5" Width="1" Height="1" Fill="{StaticResource FruitHighlightBrush}" />
+            <Rectangle Canvas.Left="9.5" Canvas.Top="9" Width="1" Height="1" Fill="{StaticResource FruitHighlightBrush}" />
+            <Rectangle Canvas.Left="6.5" Canvas.Top="11.5" Width="1" Height="1" Fill="{StaticResource FruitHighlightBrush}" />
+            <Rectangle Canvas.Left="11.5" Canvas.Top="12" Width="1" Height="1" Fill="{StaticResource FruitHighlightBrush}" />
+            <Path Stroke="{StaticResource FruitStemBrush}" StrokeThickness="1"
+                  Data="M 8,4 L 8,1.5 M 8,2.2 C 9,1.2 10.5,1 11.5,1.5" />
+        </Canvas>
+
+        <Canvas x:Name="GalaxianArt" Visibility="Collapsed">
+            <Path Fill="{StaticResource GalaxianWingBrush}"
+                  Data="M 7,8 L 1,2.5 L 1,8 L 5.5,13.5 Z M 9,8 L 15,2.5 L 15,8 L 10.5,13.5 Z" />
+            <Path Fill="{StaticResource GalaxianBodyBrush}"
+                  Data="M 8,3.5 L 10.5,6.5 L 10.5,11 L 8,15.5 L 5.5,11 L 5.5,6.5 Z" />
+            <Path Fill="{StaticResource GalaxianCrownBrush}"
+                  Data="M 8,0.5 L 10,3.5 L 8,5.5 L 6,3.5 Z M 5.5,6.5 L 3.5,4 L 5.5,4.5 Z M 10.5,6.5 L 12.5,4 L 10.5,4.5 Z" />
+            <Rectangle Canvas.Left="7.5" Canvas.Top="8" Width="1" Height="4" Fill="{StaticResource GalaxianCrownBrush}" />
+        </Canvas>
+
+        <Canvas x:Name="BellArt" Visibility="Collapsed">
+            <Path Fill="{StaticResource BellBrush}"
+                  Data="M 8,1 C 4.2,1 3.5,4.5 3.5,7.5 C 3.5,10 2.5,11.5 1.5,12.5 L 1.5,13.5 L 14.5,13.5 L 14.5,12.5 C 13.5,11.5 12.5,10 12.5,7.5 C 12.5,4.5 11.8,1 8,1 Z" />
+            <Rectangle Canvas.Left="1.5" Canvas.Top="12.5" Width="13" Height="1" Fill="{StaticResource BellShadeBrush}" />
+            <Path Stroke="{StaticResource FruitHighlightBrush}" StrokeThickness="1"
+                  Data="M 6.5,3.2 C 5.4,4.5 5.2,7 5.2,9.5" />
+            <Ellipse Canvas.Left="6.25" Canvas.Top="12.5" Width="3.5" Height="3.5" Fill="{StaticResource BellClapperBrush}" />
+        </Canvas>
+
+        <Canvas x:Name="KeyArt" Visibility="Collapsed">
+            <Path Fill="{StaticResource KeyHeadBrush}"
+                  Data="M 5.5,0.5 L 10.5,0.5 C 11.8,0.5 12.5,1.2 12.5,2.5 L 12.5,4.5 C 12.5,5.8 11.8,6.5 10.5,6.5 L 5.5,6.5 C 4.2,6.5 3.5,5.8 3.5,4.5 L 3.5,2.5 C 3.5,1.2 4.2,0.5 5.5,0.5 Z" />
+            <Rectangle Canvas.Left="6" Canvas.Top="2.5" Width="4" Height="1.5" Fill="{StaticResource ArcadeBackgroundBrush}" />
+            <Rectangle Canvas.Left="7" Canvas.Top="6.5" Width="2" Height="9" Fill="{StaticResource KeyShaftBrush}" />
+            <Path Fill="{StaticResource KeyShaftBrush}"
+                  Data="M 9,9.5 L 11,9.5 L 11,11 L 9,11 Z M 9,12.5 L 10.5,12.5 L 10.5,14 L 9,14 Z" />
+        </Canvas>
+    </Grid>
+</UserControl>

@@ -1,17 +1,86 @@
 ﻿<Page x:Class="XamlMan.MainPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:local="using:XamlMan"
-      Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
-  <ScrollViewer IsTabStop="True">
-    <Grid>
-      <StackPanel
-        HorizontalAlignment="Center"
-        VerticalAlignment="Center">
-        <TextBlock AutomationProperties.AutomationId="HelloTextBlock"
-          Text="Hello Uno Platform!"
-          HorizontalAlignment="Center" />
-      </StackPanel>
-    </Grid>
-  </ScrollViewer>
+      xmlns:controls="using:XamlMan.Controls"
+      Background="{StaticResource ArcadeBackgroundBrush}">
+
+    <!-- Temporary sprite gallery; the game screen replaces this page. -->
+    <Viewbox x:Name="GalleryViewbox" Stretch="Uniform" Margin="12">
+        <Grid x:Name="Gallery" ColumnSpacing="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Maze with actors at their start positions -->
+            <StackPanel x:Name="MazeSection" Spacing="6">
+                <TextBlock Style="{StaticResource ArcadeLabelStyle}" Text="MAZE" />
+                <Grid Width="224" Height="248">
+                    <controls:MazeView x:Name="Maze" AreEnergizersBlinking="True" />
+                    <Canvas>
+                        <controls:FruitSprite Canvas.Left="104" Canvas.Top="132" Kind="Cherry" />
+                        <controls:GhostSprite Canvas.Left="104" Canvas.Top="84" BodyBrush="{StaticResource BlinkyBrush}" Facing="Left" />
+                        <controls:GhostSprite Canvas.Left="88" Canvas.Top="108" BodyBrush="{StaticResource InkyBrush}" Facing="Up" />
+                        <controls:GhostSprite Canvas.Left="104" Canvas.Top="108" BodyBrush="{StaticResource PinkyBrush}" Facing="Down" />
+                        <controls:GhostSprite Canvas.Left="120" Canvas.Top="108" BodyBrush="{StaticResource ClydeBrush}" Facing="Up" />
+                        <controls:PacManSprite Canvas.Left="104" Canvas.Top="180" Facing="Left" MouthOpening="0.5" />
+                        <!-- Fit checks in vertical corridors: ghost points and a frightened ghost. -->
+                        <controls:ScorePopupSprite Canvas.Left="44" Canvas.Top="84" Points="1600" />
+                        <controls:GhostSprite Canvas.Left="164" Canvas.Top="84" Look="Frightened" />
+                        <TextBlock Canvas.Left="88" Canvas.Top="136" Style="{StaticResource ReadyTextStyle}" Text="READY!" Visibility="Collapsed" />
+                    </Canvas>
+                </Grid>
+            </StackPanel>
+
+            <StackPanel x:Name="SpriteColumn" Grid.Column="1" Spacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                    <controls:XamlManLogo x:Name="LogoSection" />
+                    <StackPanel x:Name="TextSection" Spacing="5" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="16">
+                            <TextBlock Style="{StaticResource ArcadeLabelStyle}" Text="1UP" />
+                            <TextBlock Style="{StaticResource ArcadeLabelStyle}" Text="HIGH SCORE" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="16">
+                            <TextBlock Style="{StaticResource ArcadeTextStyle}" Text="  00" />
+                            <TextBlock Style="{StaticResource ArcadeTextStyle}" Text="    10000" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource ReadyTextStyle}" Text="READY!" />
+                        <TextBlock Style="{StaticResource GameOverTextStyle}" Text="GAME OVER" />
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <controls:ScorePopupSprite Points="200" />
+                            <controls:ScorePopupSprite Points="400" />
+                            <controls:ScorePopupSprite Points="800" />
+                            <controls:ScorePopupSprite Points="1600" />
+                            <controls:ScorePopupSprite Points="100" IsFruitScore="True" />
+                            <controls:ScorePopupSprite Points="5000" IsFruitScore="True" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel x:Name="PacManSection" Spacing="4">
+                    <TextBlock Style="{StaticResource ArcadeLabelStyle}" Text="PAC-MAN" />
+                    <StackPanel x:Name="PacManRows" Spacing="4" />
+                    <StackPanel x:Name="DeathRow" Orientation="Horizontal" Spacing="4" />
+                </StackPanel>
+
+                <StackPanel x:Name="GhostSection" Spacing="4">
+                    <TextBlock Style="{StaticResource ArcadeLabelStyle}" Text="GHOSTS" />
+                    <StackPanel x:Name="GhostRows" Spacing="4" />
+                </StackPanel>
+
+                <StackPanel x:Name="FruitSection" Spacing="4">
+                    <TextBlock Style="{StaticResource ArcadeLabelStyle}" Text="BONUS" />
+                    <StackPanel x:Name="FruitRow" Orientation="Horizontal" Spacing="4" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel x:Name="FlashSection" Grid.Column="2" Spacing="6">
+                <TextBlock Style="{StaticResource ArcadeLabelStyle}" Text="FLASH" />
+                <Viewbox Width="112">
+                    <controls:MazeView x:Name="FlashingMaze" IsFlashing="True" />
+                </Viewbox>
+            </StackPanel>
+        </Grid>
+    </Viewbox>
 </Page>

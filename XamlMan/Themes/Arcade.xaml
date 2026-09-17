@@ -1,0 +1,131 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Arcade palette (docs/game-spec.md, section 9). Hex literals live only in this dictionary. -->
+    <Color x:Key="ArcadeBackgroundColor">#000000</Color>
+    <Color x:Key="MazeWallColor">#2121DE</Color>
+    <Color x:Key="MazeFlashColor">#DEDEFF</Color>
+    <Color x:Key="GhostDoorColor">#FFB8DE</Color>
+    <Color x:Key="DotColor">#FFB8AE</Color>
+    <Color x:Key="PacManColor">#FFFF00</Color>
+    <Color x:Key="BlinkyColor">#FF0000</Color>
+    <Color x:Key="PinkyColor">#FFB8DE</Color>
+    <Color x:Key="InkyColor">#00FFDE</Color>
+    <Color x:Key="ClydeColor">#FFB847</Color>
+    <Color x:Key="FrightenedColor">#2121DE</Color>
+    <Color x:Key="FrightenedFlashColor">#DEDEDE</Color>
+    <Color x:Key="GhostEyeWhiteColor">#DEDEFF</Color>
+    <Color x:Key="GhostPupilColor">#2121DE</Color>
+    <Color x:Key="FrightenedFaceColor">#FFB8AE</Color>
+    <Color x:Key="ArcadeTextColor">#DEDEDE</Color>
+    <Color x:Key="ReadyTextColor">#FFFF00</Color>
+    <Color x:Key="GameOverTextColor">#FF0000</Color>
+
+    <!-- Additional sprite and text colors -->
+    <Color x:Key="FrightenedFlashFaceColor">#FF0000</Color>
+    <Color x:Key="ScorePopupColor">#00FFDE</Color>
+    <Color x:Key="FruitScorePopupColor">#FFB8DE</Color>
+    <Color x:Key="FruitRedColor">#FF0000</Color>
+    <Color x:Key="FruitStemColor">#DE9751</Color>
+    <Color x:Key="FruitLeafColor">#00DE00</Color>
+    <Color x:Key="FruitHighlightColor">#FFFFFF</Color>
+    <Color x:Key="PeachColor">#FFB847</Color>
+    <Color x:Key="PeachShadeColor">#DE7F21</Color>
+    <Color x:Key="MelonColor">#21DE21</Color>
+    <Color x:Key="MelonStripeColor">#007F00</Color>
+    <Color x:Key="GalaxianBodyColor">#FFFF00</Color>
+    <Color x:Key="GalaxianWingColor">#4747FF</Color>
+    <Color x:Key="GalaxianCrownColor">#FF0000</Color>
+    <Color x:Key="BellColor">#FFFF00</Color>
+    <Color x:Key="BellShadeColor">#DE9751</Color>
+    <Color x:Key="BellClapperColor">#00FFDE</Color>
+    <Color x:Key="KeyHeadColor">#00FFDE</Color>
+    <Color x:Key="KeyShaftColor">#DEDEFF</Color>
+    <Color x:Key="LogoFaceColor">#FFFF00</Color>
+    <Color x:Key="LogoFaceShadeColor">#FFB800</Color>
+    <Color x:Key="LogoOutlineColor">#FF6A00</Color>
+    <Color x:Key="LogoShadowColor">#8C0000</Color>
+
+    <SolidColorBrush x:Key="ArcadeBackgroundBrush" Color="{StaticResource ArcadeBackgroundColor}" />
+    <SolidColorBrush x:Key="MazeWallBrush" Color="{StaticResource MazeWallColor}" />
+    <SolidColorBrush x:Key="MazeFlashBrush" Color="{StaticResource MazeFlashColor}" />
+    <SolidColorBrush x:Key="GhostDoorBrush" Color="{StaticResource GhostDoorColor}" />
+    <SolidColorBrush x:Key="DotBrush" Color="{StaticResource DotColor}" />
+    <SolidColorBrush x:Key="PacManBrush" Color="{StaticResource PacManColor}" />
+    <SolidColorBrush x:Key="BlinkyBrush" Color="{StaticResource BlinkyColor}" />
+    <SolidColorBrush x:Key="PinkyBrush" Color="{StaticResource PinkyColor}" />
+    <SolidColorBrush x:Key="InkyBrush" Color="{StaticResource InkyColor}" />
+    <SolidColorBrush x:Key="ClydeBrush" Color="{StaticResource ClydeColor}" />
+    <SolidColorBrush x:Key="FrightenedBrush" Color="{StaticResource FrightenedColor}" />
+    <SolidColorBrush x:Key="FrightenedFlashBrush" Color="{StaticResource FrightenedFlashColor}" />
+    <SolidColorBrush x:Key="GhostEyeWhiteBrush" Color="{StaticResource GhostEyeWhiteColor}" />
+    <SolidColorBrush x:Key="GhostPupilBrush" Color="{StaticResource GhostPupilColor}" />
+    <SolidColorBrush x:Key="FrightenedFaceBrush" Color="{StaticResource FrightenedFaceColor}" />
+    <SolidColorBrush x:Key="ArcadeTextBrush" Color="{StaticResource ArcadeTextColor}" />
+    <SolidColorBrush x:Key="ReadyTextBrush" Color="{StaticResource ReadyTextColor}" />
+    <SolidColorBrush x:Key="GameOverTextBrush" Color="{StaticResource GameOverTextColor}" />
+
+    <SolidColorBrush x:Key="FrightenedFlashFaceBrush" Color="{StaticResource FrightenedFlashFaceColor}" />
+    <SolidColorBrush x:Key="ScorePopupBrush" Color="{StaticResource ScorePopupColor}" />
+    <SolidColorBrush x:Key="FruitScorePopupBrush" Color="{StaticResource FruitScorePopupColor}" />
+    <SolidColorBrush x:Key="FruitRedBrush" Color="{StaticResource FruitRedColor}" />
+    <SolidColorBrush x:Key="FruitStemBrush" Color="{StaticResource FruitStemColor}" />
+    <SolidColorBrush x:Key="FruitLeafBrush" Color="{StaticResource FruitLeafColor}" />
+    <SolidColorBrush x:Key="FruitHighlightBrush" Color="{StaticResource FruitHighlightColor}" />
+    <SolidColorBrush x:Key="PeachBrush" Color="{StaticResource PeachColor}" />
+    <SolidColorBrush x:Key="PeachShadeBrush" Color="{StaticResource PeachShadeColor}" />
+    <SolidColorBrush x:Key="MelonBrush" Color="{StaticResource MelonColor}" />
+    <SolidColorBrush x:Key="MelonStripeBrush" Color="{StaticResource MelonStripeColor}" />
+    <SolidColorBrush x:Key="GalaxianBodyBrush" Color="{StaticResource GalaxianBodyColor}" />
+    <SolidColorBrush x:Key="GalaxianWingBrush" Color="{StaticResource GalaxianWingColor}" />
+    <SolidColorBrush x:Key="GalaxianCrownBrush" Color="{StaticResource GalaxianCrownColor}" />
+    <SolidColorBrush x:Key="BellBrush" Color="{StaticResource BellColor}" />
+    <SolidColorBrush x:Key="BellShadeBrush" Color="{StaticResource BellShadeColor}" />
+    <SolidColorBrush x:Key="BellClapperBrush" Color="{StaticResource BellClapperColor}" />
+    <SolidColorBrush x:Key="KeyHeadBrush" Color="{StaticResource KeyHeadColor}" />
+    <SolidColorBrush x:Key="KeyShaftBrush" Color="{StaticResource KeyShaftColor}" />
+    <SolidColorBrush x:Key="LogoFaceBrush" Color="{StaticResource LogoFaceColor}" />
+    <SolidColorBrush x:Key="LogoFaceShadeBrush" Color="{StaticResource LogoFaceShadeColor}" />
+    <SolidColorBrush x:Key="LogoOutlineBrush" Color="{StaticResource LogoOutlineColor}" />
+    <SolidColorBrush x:Key="LogoShadowBrush" Color="{StaticResource LogoShadowColor}" />
+
+    <FontFamily x:Key="ArcadeFontFamily">ms-appx:///Assets/Fonts/PressStart2P-Regular.ttf#Press Start 2P</FontFamily>
+
+    <!-- Text styles: 1 logical unit = 1 arcade pixel, so FontSize 8 is one tile per character. -->
+    <Style x:Key="ArcadeTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource ArcadeFontFamily}" />
+        <Setter Property="FontSize" Value="8" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="Foreground" Value="{StaticResource ArcadeTextBrush}" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="LineHeight" Value="8" />
+        <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
+        <Setter Property="IsTextScaleFactorEnabled" Value="False" />
+    </Style>
+
+    <Style x:Key="ArcadeLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource ArcadeTextStyle}">
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="TextAlignment" Value="Left" />
+    </Style>
+
+    <Style x:Key="ReadyTextStyle" TargetType="TextBlock" BasedOn="{StaticResource ArcadeTextStyle}">
+        <Setter Property="Foreground" Value="{StaticResource ReadyTextBrush}" />
+    </Style>
+
+    <Style x:Key="GameOverTextStyle" TargetType="TextBlock" BasedOn="{StaticResource ArcadeTextStyle}">
+        <Setter Property="Foreground" Value="{StaticResource GameOverTextBrush}" />
+    </Style>
+
+    <!-- Size 3.5 keeps 4-digit points (e.g. 1600, ~13 units of ink) as narrow as a ghost, so they clear corridor walls. -->
+    <Style x:Key="ScorePopupTextStyle" TargetType="TextBlock" BasedOn="{StaticResource ArcadeTextStyle}">
+        <Setter Property="FontSize" Value="3.5" />
+        <Setter Property="LineHeight" Value="3.5" />
+        <Setter Property="Foreground" Value="{StaticResource ScorePopupBrush}" />
+    </Style>
+
+    <Style x:Key="FruitScorePopupTextStyle" TargetType="TextBlock" BasedOn="{StaticResource ScorePopupTextStyle}">
+        <Setter Property="Foreground" Value="{StaticResource FruitScorePopupBrush}" />
+    </Style>
+
+</ResourceDictionary>

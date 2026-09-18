@@ -79,7 +79,8 @@ public partial class App : Application
                 Microsoft.UI.Text.FontWeights.Normal,
                 Windows.UI.Text.FontStretch.Normal,
                 Windows.UI.Text.FontStyle.Normal);
-            await Task.WhenAny(preload, Task.Delay(TimeSpan.FromSeconds(2)));
+            // Generous, so a slow device (the Android emulator) waits for the font rather than showing the fallback.
+            await Task.WhenAny(preload, Task.Delay(TimeSpan.FromSeconds(6)));
         }
         catch (Exception)
         {

@@ -22,6 +22,7 @@ public sealed class GameSession
     private int _savedHighScore;
     private long _gameOverTick = -1;
     private long _introEndTick = -1;
+    private bool _canPause;
 
     public GameSession(GameBoard board, HighScoreStore highScoreStore)
     {
@@ -44,6 +45,12 @@ public sealed class GameSession
     public bool CanStart => _game.Phase is GamePhase.Attract or GamePhase.GameOver;
 
     public bool IsGameInProgress => !CanStart;
+
+    /// <summary>True while a game is in progress and running, so Back or a HUD tap should pause it.</summary>
+    public bool CanPause => IsGameInProgress && !IsPaused;
+
+    /// <summary>Raised when <see cref="CanPause"/> changes; checked once per frame.</summary>
+    public event EventHandler? CanPauseChanged;
 
     public void Start() => _loop.Start();
 
@@ -139,5 +146,15 @@ public sealed class GameSession
         }
     }
 
-    private void OnRender() => _renderer.Render(_game, IsPaused, IsTitleVisible, IsIntroVisible);
+    private void OnRender()
+    {
+        _renderer.Render(_game, IsPaused, IsTitleVisible, IsIntroVisible);
+
+        bool canPause = CanPause;
+        if (canPause != _canPause)
+        {
+            _canPause = canPause;
+            CanPauseChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
 }

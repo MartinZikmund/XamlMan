@@ -38,6 +38,7 @@ public sealed partial class GameBoard : UserControl
         if (OperatingSystem.IsAndroid() || OperatingSystem.IsIOS())
         {
             // Mobile has no keyboard: the prompts name the touch gestures instead.
+            HasTouchControls = true;
             Title.ShowTouchControls();
             PauseHintText.Text = "TAP TO RESUME";
         }
@@ -57,6 +58,9 @@ public sealed partial class GameBoard : UserControl
 
     /// <summary>Damages the whole screen so this frame is repainted in full instead of partially.</summary>
     internal void RepaintWholeScreen() => RepaintSurfaceOffset.X = RepaintSurfaceOffset.X == 0 ? 0.01 : 0;
+
+    /// <summary>True on phones and tablets, which show touch hints and the HUD pause button.</summary>
+    internal bool HasTouchControls { get; }
 
     /// <summary>Ghost sprites ordered Blinky, Pinky, Inky, Clyde (the engine's order).</summary>
     internal GhostSprite[] GhostViews { get; }

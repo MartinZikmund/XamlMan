@@ -26,6 +26,7 @@ public sealed partial class MainPage : Page
     private long _activatedMilliseconds;
     private bool _canTapResume;
     private bool _isHudTap;
+    private bool _isBackSubscribed;
 
     public MainPage()
     {
@@ -53,7 +54,8 @@ public sealed partial class MainPage : Page
         }
 
         _pressedKeys.Clear();
-        SystemBackButton.Subscribe(OnBackRequested);
+        _session.CanPauseChanged += OnCanPauseChanged;
+        UpdateBackSubscription();
         _session.Start();
     }
 
@@ -62,18 +64,45 @@ public sealed partial class MainPage : Page
         // Uno can raise a late Unloaded after the page is already loaded again.
         if (!IsLoaded)
         {
-            SystemBackButton.Unsubscribe(OnBackRequested);
+            _session.CanPauseChanged -= OnCanPauseChanged;
+            UpdateBackSubscription();
             _session.Stop();
+        }
+    }
+
+    private void OnCanPauseChanged(object? sender, EventArgs e) => UpdateBackSubscription();
+
+    /// <summary>
+    /// Back is only subscribed while it pauses a running game: on Android 16+ Uno consumes every Back while anything
+    /// is subscribed, which would stop Back from leaving the app on the title screen or from a paused game.
+    /// </summary>
+    private void UpdateBackSubscription()
+    {
+        bool subscribe = IsLoaded && _session.CanPause;
+        if (subscribe == _isBackSubscribed)
+        {
+            return;
+        }
+
+        _isBackSubscribed = subscribe;
+        if (subscribe)
+        {
+            SystemBackButton.Subscribe(OnBackRequested);
+        }
+        else
+        {
+            SystemBackButton.Unsubscribe(OnBackRequested);
         }
     }
 
     /// <summary>Android back (button or edge swipe) pauses instead of leaving a game in progress.</summary>
     private void OnBackRequested(object? sender, Windows.UI.Core.BackRequestedEventArgs e)
     {
-        if (_session.IsGameInProgress && !_session.IsPaused)
+        if (_session.CanPause)
         {
             e.Handled = true;
             _session.Pause();
+            UpdateBackSubscription();
         }
     }
 

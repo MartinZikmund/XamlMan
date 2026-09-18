@@ -54,6 +54,26 @@
                        Style="{StaticResource ArcadeTextStyle}"
                        TextAlignment="Right" />
 
+            <!-- Touch devices only: a tap anywhere on the HUD pauses, and this marks it (tile columns 26-27, rows 0-1). -->
+            <Canvas x:Name="PauseButton"
+                    x:FieldModifier="internal"
+                    Canvas.Left="208"
+                    Canvas.Top="0"
+                    Width="16"
+                    Height="16"
+                    Visibility="Collapsed">
+                <Rectangle Canvas.Left="4"
+                           Canvas.Top="4"
+                           Width="3"
+                           Height="8"
+                           Fill="{StaticResource ArcadeTextBrush}" />
+                <Rectangle Canvas.Left="9"
+                           Canvas.Top="4"
+                           Width="3"
+                           Height="8"
+                           Fill="{StaticResource ArcadeTextBrush}" />
+            </Canvas>
+
             <controls:MazeView x:Name="MazeLayer"
                                x:FieldModifier="internal"
                                Canvas.Left="0"

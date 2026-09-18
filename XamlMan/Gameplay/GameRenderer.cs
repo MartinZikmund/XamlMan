@@ -31,6 +31,7 @@ public sealed class GameRenderer
     private bool? _titleVisible;
     private bool? _promptVisible;
     private bool? _pauseVisible;
+    private bool? _pauseButtonVisible;
     private bool? _playerOneVisible;
     private bool? _pacManAboveGhosts;
 
@@ -156,6 +157,7 @@ public sealed class GameRenderer
         bool inGame = phase is not (GamePhase.Attract or GamePhase.GameOver);
         bool oneUpVisible = !inGame || isPaused || game.TickCount / OneUpBlinkTicks % 2 == 0;
         SetOpacity(_board.OneUpLabel, oneUpVisible, ref _oneUpVisible);
+        SetVisible(_board.PauseButton, _board.HasTouchControls && inGame && !isPaused, ref _pauseButtonVisible);
     }
 
     private void RenderMaze(Game game, bool isPlaying)

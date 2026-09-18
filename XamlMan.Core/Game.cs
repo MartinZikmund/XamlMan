@@ -12,7 +12,9 @@ public sealed class Game
     private const int ReadyTicks = 2 * TicksPerSecond;
     private const int GhostEatenTicks = 1 * TicksPerSecond;
     private const int DyingFreezeTicks = 1 * TicksPerSecond;
+    private const int DyingAloneTicks = 1 * TicksPerSecond;
     private const int DeathAnimationTicks = 90;
+    private const int DeathHoldTicks = 30;
     private const int LevelCompleteFreezeTicks = 1 * TicksPerSecond;
     private const int MazeFlashTicks = 2 * TicksPerSecond;
     private const int MazeFlashToggleTicks = 12;
@@ -380,6 +382,15 @@ public sealed class Game
 
     private void TickGhostEaten()
     {
+        // The eyes of ghosts eaten earlier keep heading home while the points are shown, as in the arcade.
+        foreach (Ghost ghost in _ghosts)
+        {
+            if (!ReferenceEquals(ghost, _eatenGhost) && ghost.State is GhostState.Eyes or GhostState.Entering)
+            {
+                ghost.Update(Maze, SpeedFor(ghost), TargetFor(ghost), restrictUpTurns: false, _random);
+            }
+        }
+
         if (++_phaseTicks < GhostEatenTicks)
         {
             return;
@@ -398,6 +409,9 @@ public sealed class Game
 
     private void TickDying()
     {
+        const int CollapseStart = DyingFreezeTicks + DyingAloneTicks;
+        const int CollapseEnd = CollapseStart + DeathAnimationTicks;
+
         _phaseTicks++;
         if (_phaseTicks == DyingFreezeTicks)
         {
@@ -406,12 +420,18 @@ public sealed class Game
             ActivePopup = null;
         }
 
-        if (_phaseTicks > DyingFreezeTicks)
+        if (_phaseTicks > CollapseStart)
         {
-            PacMan.DeathProgress = Math.Min(1, (_phaseTicks - DyingFreezeTicks) / (double)DeathAnimationTicks);
+            PacMan.DeathProgress = Math.Min(1, (_phaseTicks - CollapseStart) / (double)DeathAnimationTicks);
         }
 
-        if (_phaseTicks < DyingFreezeTicks + DeathAnimationTicks)
+        if (_phaseTicks == CollapseEnd + 1)
+        {
+            // The burst is gone and the screen is held empty for a moment before the next life.
+            PacMan.IsVisible = false;
+        }
+
+        if (_phaseTicks < CollapseEnd + DeathHoldTicks)
         {
             return;
         }

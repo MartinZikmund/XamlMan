@@ -25,7 +25,10 @@ public sealed partial class PacManSprite : UserControl
 
     private const double Center = 8;
     private const double Radius = 6.5;
-    private const double MaxMouthHalfAngle = 45;
+
+    // The arcade mouth: the corner sits 3 px behind the centre and the lips open up to 60 degrees each side.
+    private const double MaxMouthHalfAngle = 60;
+    private const double MouthCornerBehindCenter = 3;
 
     // Death: the mouth opens from facing up until the disc is gone, then a short burst of lines expands.
     private const double CollapseEnd = 0.85;
@@ -43,6 +46,7 @@ public sealed partial class PacManSprite : UserControl
 
     private double _shownDirection = double.NaN;
     private double _shownHalfAngle = double.NaN;
+    private double _shownCornerOffset = double.NaN;
     private double _shownPopRadius = double.NaN;
 
     public PacManSprite()
@@ -80,7 +84,7 @@ public sealed partial class PacManSprite : UserControl
         set => SetValue(FacingProperty, value);
     }
 
-    /// <summary>0 = closed (full disc), 1 = fully open (about a 90 degree wedge).</summary>
+    /// <summary>0 = closed (full disc), 1 = fully open (lips 60 degrees each side of the facing direction).</summary>
     public double MouthOpening
     {
         get => (double)GetValue(MouthOpeningProperty);
@@ -102,13 +106,13 @@ public sealed partial class PacManSprite : UserControl
         double death = Math.Clamp(DeathProgress, 0, 1);
         if (double.IsNaN(death) || death <= 0)
         {
-            ShowBody(DirectionAngle(Facing), Math.Clamp(MouthOpening, 0, 1) * MaxMouthHalfAngle);
+            ShowBody(DirectionAngle(Facing), Math.Clamp(MouthOpening, 0, 1) * MaxMouthHalfAngle, MouthCornerBehindCenter);
             HidePop();
         }
         else if (death < CollapseEnd)
         {
             double t = death / CollapseEnd;
-            ShowBody(DirectionAngle(SpriteDirection.Up), DeathStartHalfAngle + ((180 - DeathStartHalfAngle) * t));
+            ShowBody(DirectionAngle(SpriteDirection.Up), DeathStartHalfAngle + ((180 - DeathStartHalfAngle) * t), 0);
             HidePop();
         }
         else
@@ -118,7 +122,8 @@ public sealed partial class PacManSprite : UserControl
         }
     }
 
-    private void ShowBody(double directionDegrees, double halfAngleDegrees)
+    /// <param name="cornerOffset">How far behind the centre (away from <paramref name="directionDegrees"/>) the mouth corner sits.</param>
+    private void ShowBody(double directionDegrees, double halfAngleDegrees, double cornerOffset)
     {
         if (halfAngleDegrees >= 179.5)
         {
@@ -127,17 +132,19 @@ public sealed partial class PacManSprite : UserControl
         }
 
         BodyPath.Visibility = Visibility.Visible;
-        if (directionDegrees == _shownDirection && halfAngleDegrees == _shownHalfAngle)
+        if (directionDegrees == _shownDirection && halfAngleDegrees == _shownHalfAngle && cornerOffset == _shownCornerOffset)
         {
             return;
         }
 
         _shownDirection = directionDegrees;
         _shownHalfAngle = halfAngleDegrees;
+        _shownCornerOffset = cornerOffset;
 
         // Angles grow clockwise on screen (y points down); the body sweeps from the upper lip to the lower lip.
         double start = directionDegrees + halfAngleDegrees;
         double step = (360 - (2 * halfAngleDegrees)) / _arcs.Length;
+        _bodyFigure.StartPoint = PointAt(directionDegrees + 180, cornerOffset);
         _mouthEdge.Point = PointAt(start, Radius);
         for (int i = 0; i < _arcs.Length; i++)
         {

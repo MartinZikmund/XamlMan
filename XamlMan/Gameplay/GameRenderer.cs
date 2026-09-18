@@ -100,6 +100,11 @@ public sealed class GameRenderer
     /// <summary><paramref name="isIntroVisible"/> is the arcade's "PLAYER ONE" moment: no actors yet.</summary>
     public void Render(Game game, bool isPaused, bool isTitleVisible, bool isIntroVisible)
     {
+        if (GameBoard.NeedsWholeScreenRepaint)
+        {
+            _board.RepaintWholeScreen();
+        }
+
         GamePhase phase = game.Phase;
         bool isPlaying = phase == GamePhase.Playing && !isPaused;
 

@@ -43,6 +43,21 @@ public sealed partial class GameBoard : UserControl
         }
     }
 
+    /// <summary>
+    /// Uno's Skia desktop heads repaint only the damaged parts of a frame, and at fractional display scales that
+    /// leaves 1-px seams wherever a moving sprite's repaint boundary cuts through a maze wall stroke. There the
+    /// whole screen is repainted every frame instead (<see cref="RepaintWholeScreen"/>).
+    /// </summary>
+    internal static bool NeedsWholeScreenRepaint { get; } =
+#if HAS_UNO
+        !OperatingSystem.IsBrowser() && !OperatingSystem.IsAndroid() && !OperatingSystem.IsIOS();
+#else
+        false;
+#endif
+
+    /// <summary>Damages the whole screen so this frame is repainted in full instead of partially.</summary>
+    internal void RepaintWholeScreen() => RepaintSurfaceOffset.X = RepaintSurfaceOffset.X == 0 ? 0.01 : 0;
+
     /// <summary>Ghost sprites ordered Blinky, Pinky, Inky, Clyde (the engine's order).</summary>
     internal GhostSprite[] GhostViews { get; }
 

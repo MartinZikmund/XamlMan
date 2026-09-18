@@ -15,6 +15,18 @@
                 Height="288"
                 Background="{StaticResource ArcadeBackgroundBrush}">
 
+            <!-- Behind everything and invisible on the black background: moving it by a hair repaints the whole
+                 screen (GameBoard.RepaintWholeScreen works around partial-repaint seams on Skia desktop). -->
+            <Rectangle x:Name="RepaintSurface"
+                       Width="224"
+                       Height="288"
+                       Fill="{StaticResource RepaintSurfaceBrush}"
+                       IsHitTestVisible="False">
+                <Rectangle.RenderTransform>
+                    <TranslateTransform x:Name="RepaintSurfaceOffset" />
+                </Rectangle.RenderTransform>
+            </Rectangle>
+
             <!-- HUD (tile rows 0-1) -->
             <TextBlock x:Name="OneUpLabel"
                        x:FieldModifier="internal"

@@ -46,6 +46,7 @@
     <Color x:Key="LogoOutlineColor">#FF6A00</Color>
     <Color x:Key="LogoShadowColor">#8C0000</Color>
     <Color x:Key="PauseScrimColor">#B3000000</Color>
+    <Color x:Key="RepaintSurfaceColor">#01000000</Color>
 
     <SolidColorBrush x:Key="ArcadeBackgroundBrush" Color="{StaticResource ArcadeBackgroundColor}" />
     <SolidColorBrush x:Key="MazeWallBrush" Color="{StaticResource MazeWallColor}" />
@@ -90,6 +91,7 @@
     <SolidColorBrush x:Key="LogoOutlineBrush" Color="{StaticResource LogoOutlineColor}" />
     <SolidColorBrush x:Key="LogoShadowBrush" Color="{StaticResource LogoShadowColor}" />
     <SolidColorBrush x:Key="PauseScrimBrush" Color="{StaticResource PauseScrimColor}" />
+    <SolidColorBrush x:Key="RepaintSurfaceBrush" Color="{StaticResource RepaintSurfaceColor}" />
 
     <FontFamily x:Key="ArcadeFontFamily">ms-appx:///Assets/Fonts/PressStart2P-Regular.ttf#Press Start 2P</FontFamily>
 

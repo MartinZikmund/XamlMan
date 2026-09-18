@@ -7,7 +7,7 @@
     <UnoSingleProject>true</UnoSingleProject>
 
     <!-- Display name -->
-    <ApplicationTitle>XamlMan</ApplicationTitle>
+    <ApplicationTitle>XAML-MAN</ApplicationTitle>
     <!-- App Identifier -->
     <ApplicationId>dev.zikmund.xamlman</ApplicationId>
     <!-- Versions -->
@@ -17,6 +17,8 @@
     <ApplicationPublisher>O=Martin Zikmund</ApplicationPublisher>
     <!-- Package Description -->
     <Description>XamlMan powered by Uno Platform.</Description>
+    <!-- Splash screen background behind Assets/Splash/splash_screen.svg -->
+    <UnoSplashScreenColor>#000000</UnoSplashScreenColor>
     <!--
       If you encounter this error message:
 
@@ -37,5 +39,9 @@
       SkiaRenderer;
     </UnoFeatures>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\XamlMan.Core\XamlMan.Core.csproj" />
+  </ItemGroup>
 
 </Project>

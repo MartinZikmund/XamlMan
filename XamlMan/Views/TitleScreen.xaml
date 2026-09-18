@@ -1,0 +1,218 @@
+﻿<UserControl x:Class="XamlMan.Views.TitleScreen"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:XamlMan.Controls"
+             Width="224"
+             Height="264">
+
+    <UserControl.Resources>
+        <!-- The arcade attract screen reveals the roster one line at a time. Every element starts at its own
+             opacity of 1, so the roster is still readable if these animations do not run. -->
+        <Storyboard x:Key="RosterStoryboard">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="BlinkyGhost" Storyboard.TargetProperty="Opacity">
+                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                <DiscreteDoubleKeyFrame KeyTime="0:0:0.5" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="BlinkyNickname" Storyboard.TargetProperty="Opacity">
+                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                <DiscreteDoubleKeyFrame KeyTime="0:0:0.5" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="BlinkyName" Storyboard.TargetProperty="Opacity">
+                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                <DiscreteDoubleKeyFrame KeyTime="0:0:0.95" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PinkyGhost" Storyboard.TargetProperty="Opacity">
+                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                <DiscreteDoubleKeyFrame KeyTime="0:0:1.4" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PinkyNickname" Storyboard.TargetProperty="Opacity">
+                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                <DiscreteDoubleKeyFrame KeyTime="0:0:1.4" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PinkyName" Storyboard.TargetProperty="Opacity">
+                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                <DiscreteDoubleKeyFrame KeyTime="0:0:1.85" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="InkyGhost" Storyboard.TargetProperty="Opacity">
+                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                <DiscreteDoubleKeyFrame KeyTime="0:0:2.3" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="InkyNickname" Storyboard.TargetProperty="Opacity">
+                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                <DiscreteDoubleKeyFrame KeyTime="0:0:2.3" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="InkyName" Storyboard.TargetProperty="Opacity">
+                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                <DiscreteDoubleKeyFrame KeyTime="0:0:2.75" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ClydeGhost" Storyboard.TargetProperty="Opacity">
+                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                <DiscreteDoubleKeyFrame KeyTime="0:0:3.2" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ClydeNickname" Storyboard.TargetProperty="Opacity">
+                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                <DiscreteDoubleKeyFrame KeyTime="0:0:3.2" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ClydeName" Storyboard.TargetProperty="Opacity">
+                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                <DiscreteDoubleKeyFrame KeyTime="0:0:3.65" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PointLegend" Storyboard.TargetProperty="Opacity">
+                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                <DiscreteDoubleKeyFrame KeyTime="0:0:4.1" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+
+        <!-- The energizer in the legend blinks like the ones in the maze. -->
+        <Storyboard x:Key="EnergizerStoryboard">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="LegendEnergizer"
+                                           Storyboard.TargetProperty="Opacity"
+                                           Duration="0:0:0.3333"
+                                           RepeatBehavior="Forever">
+                <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
+                <DiscreteDoubleKeyFrame KeyTime="0:0:0.16667" Value="0" />
+                <!-- Uno ends each cycle at the last key frame (ignoring Duration), so hold the off phase explicitly. -->
+                <DiscreteDoubleKeyFrame KeyTime="0:0:0.3333" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+    </UserControl.Resources>
+
+    <!-- Attract screen below the HUD (screen rows 3-35), in arcade pixels. Text sits on the 8 px tile grid. -->
+    <Canvas Width="224"
+            Height="264"
+            Background="{StaticResource ArcadeBackgroundBrush}">
+
+        <controls:XamlManLogo Canvas.Left="0" Canvas.Top="8" />
+
+        <TextBlock Canvas.Left="48"
+                   Canvas.Top="112"
+                   Style="{StaticResource ArcadeLabelStyle}"
+                   Text="CHARACTER / NICKNAME" />
+
+        <controls:GhostSprite x:Name="BlinkyGhost"
+                              Canvas.Left="24"
+                              Canvas.Top="124"
+                              BodyBrush="{StaticResource BlinkyBrush}"
+                              Facing="Right" />
+        <TextBlock x:Name="BlinkyNickname"
+                   Canvas.Left="48"
+                   Canvas.Top="128"
+                   Style="{StaticResource ArcadeLabelStyle}"
+                   Foreground="{StaticResource BlinkyBrush}"
+                   Text="-SHADOW" />
+        <TextBlock x:Name="BlinkyName"
+                   Canvas.Left="136"
+                   Canvas.Top="128"
+                   Style="{StaticResource ArcadeLabelStyle}"
+                   Foreground="{StaticResource BlinkyBrush}"
+                   Text="&quot;BLINKY&quot;" />
+
+        <controls:GhostSprite x:Name="PinkyGhost"
+                              Canvas.Left="24"
+                              Canvas.Top="140"
+                              BodyBrush="{StaticResource PinkyBrush}"
+                              Facing="Right" />
+        <TextBlock x:Name="PinkyNickname"
+                   Canvas.Left="48"
+                   Canvas.Top="144"
+                   Style="{StaticResource ArcadeLabelStyle}"
+                   Foreground="{StaticResource PinkyBrush}"
+                   Text="-SPEEDY" />
+        <TextBlock x:Name="PinkyName"
+                   Canvas.Left="136"
+                   Canvas.Top="144"
+                   Style="{StaticResource ArcadeLabelStyle}"
+                   Foreground="{StaticResource PinkyBrush}"
+                   Text="&quot;PINKY&quot;" />
+
+        <controls:GhostSprite x:Name="InkyGhost"
+                              Canvas.Left="24"
+                              Canvas.Top="156"
+                              BodyBrush="{StaticResource InkyBrush}"
+                              Facing="Right" />
+        <TextBlock x:Name="InkyNickname"
+                   Canvas.Left="48"
+                   Canvas.Top="160"
+                   Style="{StaticResource ArcadeLabelStyle}"
+                   Foreground="{StaticResource InkyBrush}"
+                   Text="-BASHFUL" />
+        <TextBlock x:Name="InkyName"
+                   Canvas.Left="136"
+                   Canvas.Top="160"
+                   Style="{StaticResource ArcadeLabelStyle}"
+                   Foreground="{StaticResource InkyBrush}"
+                   Text="&quot;INKY&quot;" />
+
+        <controls:GhostSprite x:Name="ClydeGhost"
+                              Canvas.Left="24"
+                              Canvas.Top="172"
+                              BodyBrush="{StaticResource ClydeBrush}"
+                              Facing="Right" />
+        <TextBlock x:Name="ClydeNickname"
+                   Canvas.Left="48"
+                   Canvas.Top="176"
+                   Style="{StaticResource ArcadeLabelStyle}"
+                   Foreground="{StaticResource ClydeBrush}"
+                   Text="-POKEY" />
+        <TextBlock x:Name="ClydeName"
+                   Canvas.Left="136"
+                   Canvas.Top="176"
+                   Style="{StaticResource ArcadeLabelStyle}"
+                   Foreground="{StaticResource ClydeBrush}"
+                   Text="&quot;CLYDE&quot;" />
+
+        <!-- Point legend -->
+        <Canvas x:Name="PointLegend">
+            <Ellipse Canvas.Left="83"
+                     Canvas.Top="195"
+                     Width="2"
+                     Height="2"
+                     Fill="{StaticResource DotBrush}" />
+            <TextBlock Canvas.Left="96"
+                       Canvas.Top="192"
+                       Style="{StaticResource ArcadeLabelStyle}"
+                       Text="10 PTS" />
+            <Ellipse x:Name="LegendEnergizer"
+                     Canvas.Left="80"
+                     Canvas.Top="208"
+                     Width="8"
+                     Height="8"
+                     Fill="{StaticResource DotBrush}" />
+            <TextBlock Canvas.Left="96"
+                       Canvas.Top="208"
+                       Style="{StaticResource ArcadeLabelStyle}"
+                       Text="50 PTS" />
+        </Canvas>
+
+        <TextBlock x:Name="PromptText"
+                   x:FieldModifier="internal"
+                   Canvas.Left="0"
+                   Canvas.Top="224"
+                   Width="224"
+                   Style="{StaticResource ReadyTextStyle}"
+                   TextAlignment="Center"
+                   Text="PRESS ENTER OR TAP TO START" />
+
+        <TextBlock x:Name="ControlsHintText"
+                   Canvas.Left="0"
+                   Canvas.Top="240"
+                   Width="224"
+                   Style="{StaticResource ArcadeTextStyle}"
+                   FontSize="4"
+                   LineHeight="4"
+                   TextAlignment="Center"
+                   Text="ARROWS / WASD / SWIPE TO STEER    P / ESC TO PAUSE" />
+
+        <TextBlock Canvas.Left="0"
+                   Canvas.Top="248"
+                   Width="224"
+                   Style="{StaticResource ArcadeTextStyle}"
+                   Foreground="{StaticResource PinkyBrush}"
+                   TextAlignment="Center"
+                   Text="BUILT WITH UNO PLATFORM" />
+    </Canvas>
+</UserControl>

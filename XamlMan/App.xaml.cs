@@ -1,6 +1,7 @@
 using System;
 using Microsoft.Extensions.Logging;
 using Uno.Resizetizer;
+using XamlMan.Services;
 
 namespace XamlMan;
 
@@ -15,7 +16,7 @@ public partial class App : Application
         this.InitializeComponent();
     }
 
-    protected Window? MainWindow { get; private set; }
+    public static Window? MainWindow { get; private set; }
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
@@ -23,14 +24,20 @@ public partial class App : Application
 #if DEBUG
         MainWindow.UseStudio();
 #endif
-
+        MainWindow.Title = "XAML-MAN";
+#if !HAS_UNO
+        MainWindow.AppWindow.TitleBar.PreferredTheme = Microsoft.UI.Windowing.TitleBarTheme.Dark;
+#endif
 
         // Do not repeat app initialization when the Window already has content,
         // just ensure that the window is active
         if (MainWindow.Content is not Frame rootFrame)
         {
             // Create a Frame to act as the navigation context and navigate to the first page
-            rootFrame = new Frame();
+            rootFrame = new Frame
+            {
+                Background = (Brush)Resources["ArcadeBackgroundBrush"],
+            };
 
             // Place the frame in the current Window
             MainWindow.Content = rootFrame;
@@ -46,10 +53,42 @@ public partial class App : Application
             rootFrame.Navigate(typeof(MainPage), args.Arguments);
         }
 
+#if HAS_UNO
+        ShowWhenArcadeFontIsReady(rootFrame);
+#endif
+
         MainWindow.SetWindowIcon();
+        WindowSizing.TrySetInitialSize(MainWindow);
         // Ensure the current window is active
         MainWindow.Activate();
     }
+
+#if HAS_UNO
+    /// <summary>
+    /// Holds the first frame back until the arcade font is loaded, so that no text is ever rendered in the
+    /// system fallback font (the splash screen stays visible instead).
+    /// </summary>
+    private static async void ShowWhenArcadeFontIsReady(Frame rootFrame)
+    {
+        rootFrame.Opacity = 0;
+        try
+        {
+            var font = (FontFamily)Current.Resources["ArcadeFontFamily"];
+            var preload = Uno.UI.Xaml.Media.FontFamilyHelper.PreloadAsync(
+                font,
+                Microsoft.UI.Text.FontWeights.Normal,
+                Windows.UI.Text.FontStretch.Normal,
+                Windows.UI.Text.FontStyle.Normal);
+            await Task.WhenAny(preload, Task.Delay(TimeSpan.FromSeconds(2)));
+        }
+        catch (Exception)
+        {
+            // The font is only a nicety; never keep the game hidden because of it.
+        }
+
+        rootFrame.Opacity = 1;
+    }
+#endif
 
     /// <summary>
     /// Invoked when Navigation to a certain page fails

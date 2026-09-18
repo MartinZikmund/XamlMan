@@ -2,6 +2,9 @@ namespace XamlMan.Core.Tests;
 
 public class GameTests
 {
+    /// <summary>Ticks from the collision to the next Ready (or GameOver): freeze, Pac-Man alone, collapse, hold.</summary>
+    private const int DeathTicks = 240;
+
     [Test]
     public void NewGame_StartsInAttract()
     {
@@ -204,6 +207,38 @@ public class GameTests
         Assert.That(game.Fright.IsActive, Is.True);
         Assert.That(blinky.Look, Is.EqualTo(GhostLook.Normal));
         Assert.That(game.Ghosts[(int)GhostId.Inky].Look, Is.Not.EqualTo(GhostLook.Normal));
+    }
+
+    [Test]
+    public void GhostEaten_KeepsEarlierEyesMoving_AndFreezesEverythingElse()
+    {
+        Game game = StartPlaying();
+        PlacePacManOnEnergizer(game, 1, 3);
+        game.Tick();
+        EatGhost(game, GhostId.Blinky);
+        MovePacManToSafeSpot(game);
+        Ghost blinky = game.Ghosts[(int)GhostId.Blinky];
+        Tick(game, 10);
+        Assert.That(blinky.State, Is.EqualTo(GhostState.Eyes));
+
+        Ghost pinky = game.Ghosts[(int)GhostId.Pinky];
+        pinky.PlaceActive(game.PacMan.X, game.PacMan.Y, Direction.Left);
+        game.Tick();
+        Assert.That(game.Phase, Is.EqualTo(GamePhase.GhostEaten));
+
+        (double eyesX, double eyesY) = (blinky.X, blinky.Y);
+        (double pacX, double pacY) = (game.PacMan.X, game.PacMan.Y);
+        (double eatenX, double eatenY) = (pinky.X, pinky.Y);
+        Ghost clyde = game.Ghosts[(int)GhostId.Clyde];
+        double clydeY = clyde.Y;
+
+        Tick(game, 20);
+
+        Assert.That((blinky.X, blinky.Y), Is.Not.EqualTo((eyesX, eyesY)));
+        Assert.That((pinky.X, pinky.Y), Is.EqualTo((eatenX, eatenY)));
+        Assert.That((game.PacMan.X, game.PacMan.Y), Is.EqualTo((pacX, pacY)));
+        Assert.That(clyde.Y, Is.EqualTo(clydeY));
+        Assert.That(game.Phase, Is.EqualTo(GamePhase.GhostEaten));
     }
 
     [TestCase(17)]
@@ -414,6 +449,14 @@ public class GameTests
         game.Tick();
         Assert.That(game.Ghosts.Select(g => g.IsVisible), Has.All.False);
 
+        // Pac-Man is alone and still for a second before he collapses.
+        for (int i = 0; i < 60; i++)
+        {
+            game.Tick();
+            Assert.That(game.PacMan.IsVisible, Is.True);
+            Assert.That(game.PacMan.DeathProgress, Is.EqualTo(0));
+        }
+
         double progress = 0;
         for (int i = 0; i < 89; i++)
         {
@@ -423,8 +466,21 @@ public class GameTests
         }
 
         game.Tick();
+        Assert.That(game.PacMan.DeathProgress, Is.EqualTo(1));
+        Assert.That(game.PacMan.IsVisible, Is.True);
+
+        // The screen is then held empty for a moment before the next life starts.
+        for (int i = 0; i < 29; i++)
+        {
+            game.Tick();
+            Assert.That(game.Phase, Is.EqualTo(GamePhase.Dying));
+            Assert.That(game.PacMan.IsVisible, Is.False);
+        }
+
+        game.Tick();
 
         Assert.That(game.Phase, Is.EqualTo(GamePhase.Ready));
+        Assert.That(game.PacMan.IsVisible, Is.True);
         Assert.That(game.LivesInReserve, Is.EqualTo(1));
         Assert.That(game.Maze.DotsRemaining, Is.EqualTo(dots));
         Assert.That((game.PacMan.X, game.PacMan.Y), Is.EqualTo((112.0, 188.0)));
@@ -447,8 +503,9 @@ public class GameTests
         game.SetLivesInReserveForTest(0);
         KillPacMan(game);
 
-        Tick(game, 149);
+        Tick(game, DeathTicks - 1);
         Assert.That(game.Phase, Is.EqualTo(GamePhase.Dying));
+        Assert.That(game.PacMan.IsVisible, Is.False);
         game.Tick();
 
         Assert.That(game.Phase, Is.EqualTo(GamePhase.GameOver));
@@ -475,7 +532,7 @@ public class GameTests
         for (int life = 0; life < 3; life++)
         {
             KillPacMan(game);
-            Tick(game, 150);
+            Tick(game, DeathTicks);
             if (life < 2)
             {
                 Assert.That(game.Phase, Is.EqualTo(GamePhase.Ready));
@@ -569,7 +626,7 @@ public class GameTests
         Game game = StartPlaying();
         KillPacMan(game);
         game.SetDesiredDirection(Direction.Right);
-        Tick(game, 150 + 120);
+        Tick(game, DeathTicks + 120);
         Assert.That(game.Phase, Is.EqualTo(GamePhase.Playing));
         Assert.That(game.PacMan.Facing, Is.EqualTo(Direction.Left));
 
@@ -705,7 +762,7 @@ public class GameTests
         Game game = StartPlaying();
         game.Maze.ClearDotsExcept(10);
         KillPacMan(game);
-        Tick(game, 150 + 120);
+        Tick(game, DeathTicks + 120);
 
         Assert.That(game.ElroyLevel, Is.EqualTo(0));
 

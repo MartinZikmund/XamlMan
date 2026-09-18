@@ -5,9 +5,10 @@ namespace XamlMan.Input;
 /// <summary>
 /// Receives every key press in the window while the owner control is loaded. The handler is attached with
 /// handledEventsToo to the topmost element of the visual tree, above the window content, which is also where key
-/// events are raised when nothing is focused - so keys keep arriving even if focus is lost (as it is on
-/// WebAssembly after a click). The owner still takes focus when loaded, activated or released, so that focus
-/// visuals and any focused control behave normally.
+/// events are raised when nothing is focused - so keys keep arriving even if focus is lost. Uno does lose it on
+/// click: an unhandled left-button release that did not move focus since the press unfocuses the focused element
+/// (InputManager.ProcessPointerUp), so a key handler on the page itself stops firing. The owner still takes focus
+/// when loaded, activated or released, so that focus visuals and any focused control behave normally.
 /// </summary>
 internal sealed class RootKeyListener
 {
@@ -92,7 +93,7 @@ internal sealed class RootKeyListener
         return root;
     }
 
-    // Focus is taken on release, not on press: on WebAssembly focusing during the press leaves the XAML tree
-    // without a focused element afterwards, and every later key press is then routed past the content.
+    // Taken on release: Uno resets its unfocus-on-release check after the press has bubbled, so focusing on press
+    // cannot prevent it. Refocusing here only helps when focus was already lost; the root handler covers the rest.
     private void OnPointerReleased(object sender, PointerRoutedEventArgs e) => EnsureFocus(FocusState.Programmatic);
 }

@@ -86,6 +86,30 @@ public class FixedStepClockTests
         Assert.That(TotalSteps(histogram), Is.EqualTo(seconds * 60).Within(seconds * 60 * 0.005));
     }
 
+    [TestCase(4.0)]
+    [TestCase(5.0)]
+    [TestCase(12.0)]
+    public void LowFrameRate_DownToTheCatchUpLimit_KeepsRealTimeSpeed(double refreshRate)
+    {
+        // A slow device must play in real time with fewer frames, not in slow motion.
+        int frames = 240;
+        int[] histogram = RunFrames(refreshRate, jitterSeconds: 0.002, frames: frames, maxStepsPerFrame: Game.MaxTicksPerFrame);
+        double seconds = frames / refreshRate;
+
+        Assert.That(TotalSteps(histogram), Is.EqualTo(seconds * 60).Within(seconds * 60 * 0.01));
+    }
+
+    [Test]
+    public void StallLongerThanTheCatchUpLimit_RunsTheLimitAndDropsTheRest()
+    {
+        FixedStepClock clock = new(Step, Game.MaxTicksPerFrame);
+        clock.Advance(Step);
+
+        Assert.That(clock.Advance(1.0), Is.EqualTo(Game.MaxTicksPerFrame));
+        Assert.That(clock.Advance(Step), Is.EqualTo(1));
+        Assert.That(clock.Advance(Step), Is.EqualTo(1));
+    }
+
     [Test]
     public void FrameSpike_IsAbsorbedWithoutLosingTheCadence()
     {
@@ -129,11 +153,11 @@ public class FixedStepClockTests
     }
 
     /// <summary>Runs frames whose callbacks land on the refresh grid with bounded jitter.</summary>
-    private static int[] RunFrames(double refreshRate, double jitterSeconds, int frames)
+    private static int[] RunFrames(double refreshRate, double jitterSeconds, int frames, int maxStepsPerFrame = 5)
     {
-        FixedStepClock clock = new(Step, maxStepsPerFrame: 5);
+        FixedStepClock clock = new(Step, maxStepsPerFrame);
         GameRandom random = new(7);
-        int[] histogram = new int[8];
+        int[] histogram = new int[maxStepsPerFrame + 1];
         double period = 1 / refreshRate;
         double previous = 0;
 

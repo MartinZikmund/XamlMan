@@ -53,7 +53,8 @@ public sealed partial class TitleScreen : UserControl
     internal void ShowTouchControls()
     {
         PromptText.Text = "TAP TO START";
-        ControlsHintText.Text = "SWIPE TO STEER    TAP THE SCORE TO PAUSE";
+        // "TAP THE SCORE" was wrong: the whole HUD row pauses, and the pause glyph GameBoard shows sits far from the score.
+        ControlsHintText.Text = "SWIPE TO STEER    TAP TO PAUSE";
     }
 
     private void UpdateStoryboards()

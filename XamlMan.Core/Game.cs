@@ -3,6 +3,13 @@ namespace XamlMan.Core;
 public sealed class Game
 {
     public const int TicksPerSecond = LevelTable.TicksPerSecond;
+
+    /// <summary>
+    /// The most ticks a frame loop should run to catch up: a quarter of a second, so the game keeps real-time speed
+    /// down to 4 fps, while a longer stall is dropped instead of spiralling.
+    /// </summary>
+    public const int MaxTicksPerFrame = TicksPerSecond / 4;
+
     public const int StartingLivesInReserve = 2;
     public const int ExtraLifeScore = 10_000;
     public const int DotPoints = 10;

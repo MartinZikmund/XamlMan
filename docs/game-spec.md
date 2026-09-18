@@ -353,8 +353,9 @@ produce the same state. It must not allocate per tick in steady state beyond the
   Pac-Man/ghosts/fruit are `UserControl`s composed of `Path`/`Ellipse` shapes with visual states and storyboards,
   text uses `TextBlock` with the *Press Start 2P* font.
 * Sprites are 16 × 16 units, centered on the actor position (`Canvas.Left = X - 8`, `Canvas.Top = Y - 8 + 24`).
-* The frame loop uses `CompositionTarget.Rendering` with a fixed-timestep accumulator (at most 5 ticks per frame to
-  avoid a spiral of death), and only touches the properties that changed.
+* The frame loop uses `CompositionTarget.Rendering` with a fixed-timestep accumulator, and only touches the
+  properties that changed. A frame runs at most `Game.MaxTicksPerFrame` (15) ticks, a quarter of a second, so the
+  game keeps real-time speed down to 4 fps; a longer stall is dropped instead of causing a spiral of death.
 * Controls: arrow keys / WASD to steer, Enter or Space to start, P or Escape to pause. On touch devices swipes steer
   and a tap starts the game.
 * The high score is persisted locally.

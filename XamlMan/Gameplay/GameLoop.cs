@@ -8,11 +8,9 @@ namespace XamlMan.Gameplay;
 /// </summary>
 public sealed class GameLoop
 {
-    private const int MaxTicksPerFrame = 5;
-
     private readonly Action _tick;
     private readonly Action _render;
-    private readonly FixedStepClock _clock = new(1.0 / Game.TicksPerSecond, MaxTicksPerFrame);
+    private readonly FixedStepClock _clock = new(1.0 / Game.TicksPerSecond, Game.MaxTicksPerFrame);
     private long _lastTimestamp;
     private bool _isRunning;
     private bool _isPaused;

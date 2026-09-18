@@ -20,7 +20,16 @@
                 </VisualState>
             </VisualStateGroup>
             <VisualStateGroup x:Name="EnergizerStates">
-                <VisualState x:Name="EnergizersSteady" />
+                <!-- Explicit opacity: leaving the state empty would keep the blink's last animated value,
+                     which hides the energizers when the blink stops during its off phase. -->
+                <VisualState x:Name="EnergizersSteady">
+                    <Storyboard>
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="EnergizerLayer"
+                                                       Storyboard.TargetProperty="Opacity">
+                            <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
+                        </DoubleAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
                 <VisualState x:Name="EnergizersBlinking">
                     <Storyboard>
                         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="EnergizerLayer"

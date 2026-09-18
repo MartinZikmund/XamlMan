@@ -78,7 +78,7 @@ public sealed partial class MazeView : UserControl
     {
         foreach (UIElement element in _food.Values)
         {
-            element.Visibility = Visibility.Visible;
+            SetShown(element, true);
         }
     }
 
@@ -87,7 +87,18 @@ public sealed partial class MazeView : UserControl
     {
         if (_food.TryGetValue((column, row), out UIElement? element))
         {
-            element.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+            SetShown(element, visible);
+        }
+    }
+
+    // Eaten food is hidden with Opacity: toggling Visibility inside the 240-dot layer stalls Uno Skia frames for
+    // ~0.5 s (paint damage tracking), while Opacity stays cheap. Unchanged values are skipped.
+    private static void SetShown(UIElement element, bool shown)
+    {
+        double opacity = shown ? 1 : 0;
+        if (element.Opacity != opacity)
+        {
+            element.Opacity = opacity;
         }
     }
 
@@ -142,6 +153,7 @@ public sealed partial class MazeView : UserControl
             Width = size,
             Height = size,
             Fill = brush,
+            IsHitTestVisible = false,
         };
         Canvas.SetLeft(food, (tile.Column * MazeGeometryBuilder.TileSize) + half - (size / 2));
         Canvas.SetTop(food, (tile.Row * MazeGeometryBuilder.TileSize) + half - (size / 2));

@@ -1,6 +1,6 @@
 <Project Sdk="Uno.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net10.0-android;net10.0-ios;net10.0-windows10.0.26100;net10.0-browserwasm;net10.0-desktop</TargetFrameworks>
+    <TargetFrameworks>net11.0-android;net11.0-ios;net11.0-windows10.0.26100;net11.0-browserwasm;net11.0-desktop</TargetFrameworks>
     <TargetFrameworks Condition=" '$(OverrideTargetFramework)' != '' ">$(OverrideTargetFramework)</TargetFrameworks>
 
     <OutputType>Exe</OutputType>
@@ -18,7 +18,7 @@
     <!-- Package Description -->
     <Description>XamlMan powered by Uno Platform.</Description>
     <!-- Splash screen background behind Assets/Splash/splash_screen.svg -->
-    <UnoSplashScreenColor>#000000</UnoSplashScreenColor>
+    <UnoSplashScreenBackgroundColor>#000000</UnoSplashScreenBackgroundColor>
     <!--
       If you encounter this error message:
 
@@ -36,7 +36,6 @@
       https://aka.platform.uno/singleproject-features
     -->
     <UnoFeatures>
-      SkiaRenderer;
     </UnoFeatures>
   </PropertyGroup>
 

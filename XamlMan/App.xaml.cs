@@ -20,6 +20,11 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+#if __IOS__
+        // Uno 7 stores settings elsewhere on iOS; this moves the high score saved by older versions.
+        Uno.Storage.ApplicationDataMigrator.MigrateSettings();
+#endif
+
         MainWindow = new Window();
 #if DEBUG
         MainWindow.UseStudio();

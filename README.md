@@ -43,17 +43,17 @@ The frame loop uses `CompositionTarget.Rendering` with a fixed-timestep accumula
 
 | Platform | Target framework | Build host |
 | --- | --- | --- |
-| Windows (Windows App SDK) | `net10.0-windows10.0.26100` | Windows |
-| Desktop: Windows, macOS, Linux (Skia) | `net10.0-desktop` | Windows, macOS, Linux |
-| WebAssembly | `net10.0-browserwasm` | Windows, macOS, Linux |
-| Android | `net10.0-android` | Windows, macOS, Linux |
-| iOS | `net10.0-ios` | macOS with Xcode |
+| Windows (Windows App SDK) | `net11.0-windows10.0.26100` | Windows |
+| Desktop: Windows, macOS, Linux (Skia) | `net11.0-desktop` | Windows, macOS, Linux |
+| WebAssembly | `net11.0-browserwasm` | Windows, macOS, Linux |
+| Android | `net11.0-android` | Windows, macOS, Linux |
+| iOS | `net11.0-ios` | macOS with Xcode |
 
 ## Building and running
 
 ### Prerequisites
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0)
 - The workloads and tools for the platforms you want to build. The easiest way to install them is [uno-check](https://aka.platform.uno/uno-check):
 
   ```shell
@@ -73,11 +73,11 @@ cd XamlMan
 
 | Target | Command |
 | --- | --- |
-| Desktop (Windows, macOS, Linux) | `dotnet run -f net10.0-desktop` |
-| WebAssembly | `dotnet run -f net10.0-browserwasm` |
-| Windows App SDK | `dotnet run -f net10.0-windows10.0.26100 -p:WindowsPackageType=None` |
-| Android (emulator or device) | `dotnet run -f net10.0-android` |
-| iOS (simulator, on macOS) | `dotnet run -f net10.0-ios` |
+| Desktop (Windows, macOS, Linux) | `dotnet run -f net11.0-desktop` |
+| WebAssembly | `dotnet run -f net11.0-browserwasm` |
+| Windows App SDK | `dotnet run -f net11.0-windows10.0.26100 -p:WindowsPackageType=None` |
+| Android (emulator or device) | `dotnet run -f net11.0-android` |
+| iOS (simulator, on macOS) | `dotnet run -f net11.0-ios` |
 
 The WebAssembly command starts a local development server and opens the game in your browser. The Windows App SDK head can also be launched as a packaged app from Visual Studio.
 
@@ -86,7 +86,7 @@ The WebAssembly command starts a local development server and opens the game in 
 The app project multi-targets all platforms, so restoring it normally requires every platform workload. To build just one target, set `OverrideTargetFramework`:
 
 ```shell
-dotnet build XamlMan/XamlMan.csproj -f net10.0-desktop -p:OverrideTargetFramework=net10.0-desktop
+dotnet build XamlMan/XamlMan.csproj -f net11.0-desktop -p:OverrideTargetFramework=net11.0-desktop
 ```
 
 ### Run the tests

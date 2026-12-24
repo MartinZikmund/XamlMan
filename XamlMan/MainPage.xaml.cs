@@ -114,11 +114,7 @@ public sealed partial class MainPage : Page
         {
             window.Activated += (_, args) =>
             {
-#if HAS_UNO
-                bool deactivated = args.WindowActivationState == Windows.UI.Core.CoreWindowActivationState.Deactivated;
-#else
                 bool deactivated = args.WindowActivationState == WindowActivationState.Deactivated;
-#endif
                 _isWindowActive = !deactivated;
                 if (deactivated)
                 {
@@ -142,8 +138,8 @@ public sealed partial class MainPage : Page
         }
 
 #if HAS_UNO
-        Application.Current.Suspending += (_, _) => _session.Pause();
-        Application.Current.EnteredBackground += (_, _) => _session.Pause();
+        Windows.ApplicationModel.Core.CoreApplication.Suspending += (_, _) => _session.Pause();
+        Windows.ApplicationModel.Core.CoreApplication.EnteredBackground += (_, _) => _session.Pause();
 #endif
     }
 

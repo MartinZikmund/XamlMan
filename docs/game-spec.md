@@ -12,7 +12,7 @@ called out explicitly.
 
 | Project | Purpose |
 | --- | --- |
-| `XamlMan.Core` | Pure .NET (`net10.0`) game engine. No UI dependencies. Deterministic, fully unit tested. |
+| `XamlMan.Core` | Pure .NET (`net11.0`) game engine. No UI dependencies. Deterministic, fully unit tested. |
 | `XamlMan.Core.Tests` | NUnit tests for the engine. |
 | `XamlMan` | Uno Platform single-project app (Android, iOS, WebAssembly, Desktop, WinAppSDK). Renders the game with XAML. |
 

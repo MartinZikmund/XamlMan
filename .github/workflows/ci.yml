@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 env:
-  DOTNET_VERSION: 10.0.x
+  DOTNET_VERSION: 11.0.x
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
@@ -55,23 +55,23 @@ jobs:
         include:
           - name: Desktop
             os: ubuntu-latest
-            tfm: net10.0-desktop
+            tfm: net11.0-desktop
             workloads: ''
 
           - name: WebAssembly
             os: ubuntu-latest
-            tfm: net10.0-browserwasm
+            tfm: net11.0-browserwasm
             workloads: wasm-tools
 
           - name: Android
             os: ubuntu-latest
-            tfm: net10.0-android
+            tfm: net11.0-android
             workloads: android
             extra-args: -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME"
 
           - name: Windows App SDK
             os: windows-latest
-            tfm: net10.0-windows10.0.26100
+            tfm: net11.0-windows10.0.26100
             workloads: ''
             # Without an explicit platform the SDK looks for a nonexistent win-AnyCPU.pubxml (NETSDK1198).
             extra-args: -p:Platform=x64
@@ -80,35 +80,36 @@ jobs:
           # Release builds for iossimulator-arm64 are AOT compiled (about 30 minutes);
           # the x64 simulator runs on the JIT, so the build skips AOT and trimming.
           - name: iOS
-            os: macos-26
-            tfm: net10.0-ios
+            # The .NET 11 iOS SDK needs Xcode 27; macos-26 images top out at Xcode 26.6.
+            os: xcode-27
+            tfm: net11.0-ios
             workloads: ios
-            xcode: '26.6'
             extra-args: -p:RuntimeIdentifier=iossimulator-x64
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # The .NET 10 iOS workload validates the Xcode version; bump this together with the workload.
-      - name: Select Xcode ${{ matrix.xcode }}
-        if: matrix.xcode != ''
-        run: |
-          sudo xcode-select --switch "/Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer"
-          xcodebuild -version
-
-      - name: Setup Java 17
-        if: matrix.tfm == 'net10.0-android'
+      - name: Setup Java 21
+        if: matrix.tfm == 'net11.0-android'
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
           workloads: ${{ matrix.workloads }}
+
+      # The iOS workload validates the Xcode version, so pick the one it asks for.
+      - name: Select Xcode
+        if: matrix.tfm == 'net11.0-ios'
+        uses: ./.github/actions/select-xcode
+        with:
+          platform: iOS
+          tfm: ${{ matrix.tfm }}
 
       - name: Cache NuGet packages
         uses: actions/cache@v6

@@ -15,11 +15,11 @@ permissions:
   contents: read
 
 env:
-  DOTNET_VERSION: 10.0.x
+  DOTNET_VERSION: 11.0.x
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
-  TARGET_FRAMEWORK: net10.0-browserwasm
+  TARGET_FRAMEWORK: net11.0-browserwasm
 
 jobs:
   build:
